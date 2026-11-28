@@ -1,28 +1,37 @@
-import wxtLogo from '/wxt.svg';
 import { useState } from 'react';
-
-import reactLogo from '@/assets/react.svg';
 
 import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [message, setMessage] = useState('');
+
+  const handleAdd = async() => {
+    const [tabInfo] = await browser.tabs.query({active: true, currentWindow: true })
+    const url = tabInfo?.url
+
+    if (!url || !(url.startsWith('http://') || url.startsWith('https://'))) {
+      setMessage("This page can't be saved.")
+      return;
+    }
+
+    const result = await addArticle({
+      id: Date.now(),
+      url,
+      title: tabInfo.title ?? url,
+      addedAt: Date.now()
+    });
+
+    setMessage(result.error ?? 'Added to reading list.');
+  }
 
   return (
     <>
-      <div>
-        <a href="https://wxt.dev" target="_blank">
-          <img src={wxtLogo} className="logo" alt="WXT logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>WXT + React</h1>
+      <h1>Reading List</h1>
       <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
+        <button type="button" onClick={handleAdd}>
+          Add to reading list
         </button>
+        {message && <p>{message}</p>}
         <p>
           Edit <code>src/App.tsx</code> and save to test HMR
         </p>
@@ -35,3 +44,4 @@ function App() {
 }
 
 export default App;
+
