@@ -5,7 +5,7 @@ import { storageItem } from "@/utils/storage"
 import './ReadingList.css'
 import { ReadingListItem } from "../ReadingListItem/ReadingListItem"
 
-export function ReadingList() {
+export function ReadingList( { secretMode}: {secretMode: boolean} ) {
     const [articles, setArticles] = useState<Article[]>([])
     const count = articles.length
 
@@ -25,7 +25,7 @@ export function ReadingList() {
     if (articles.length === 0) {
         return <p>No articles saved yet</p>
     }
-
+    
     return (
         <div>
             <p className="reading-list-count">
@@ -34,7 +34,7 @@ export function ReadingList() {
             <ul className="reading-list">
                 {articles.map((article) => (
                         <li className="reading-list-article" key={article.id}> 
-                            <ReadingListItem article={article}/>
+                            <ReadingListItem article={article}  secretMode={secretMode}/>
                         </li>
                 ))}
             </ul>
