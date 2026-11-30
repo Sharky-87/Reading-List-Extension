@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import './App.css';
+import { ReadingList } from './components/ReadingList/ReadingList';
 
 function App() {
   const [message, setMessage] = useState('');
@@ -8,6 +9,7 @@ function App() {
   const handleAdd = async() => {
     const [tabInfo] = await browser.tabs.query({active: true, currentWindow: true })
     const url = tabInfo?.url
+    console.log([tabInfo])
 
     if (!url || !(url.startsWith('http://') || url.startsWith('https://'))) {
       setMessage("This page can't be saved.")
@@ -18,6 +20,7 @@ function App() {
       id: Date.now(),
       url,
       title: tabInfo.title ?? url,
+      favIconUrl: tabInfo?.favIconUrl ?? '',
       addedAt: Date.now()
     });
 
@@ -32,12 +35,10 @@ function App() {
           Add to reading list
         </button>
         {message && <p>{message}</p>}
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
       </div>
+      <ReadingList />
       <p className="read-the-docs">
-        Click on the WXT and React logos to learn more
+        Thanks for using my extension!
       </p>
     </>
   );
