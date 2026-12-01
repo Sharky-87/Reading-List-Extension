@@ -1,13 +1,23 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import './App.css';
 import { ReadingList } from './components/ReadingList/ReadingList';
 import { normaliseUrl } from '@/utils/urls';
 import { SettingsToggle } from './components/SettingsToggle/SettingsToggle';
+import { secretModeCheck } from '@/utils/storage';
 
 function App() {
   const [message, setMessage] = useState('');
   const [secretMode, setSecretMode] = useState(false)
+
+  useEffect(() => {
+      secretModeCheck.getValue().then(setSecretMode)
+  }, [])
+
+  const handleSecretModeChange = async (value: boolean) => {
+    setSecretMode(value)
+    await secretModeCheck.setValue(value)
+  }
 
   const handleAdd = async() => {
     const [tabInfo] = await browser.tabs.query({active: true, currentWindow: true })
@@ -34,7 +44,7 @@ function App() {
 
   return (
     <>
-    <SettingsToggle secretMode={secretMode} onChange={setSecretMode} />
+    <SettingsToggle secretMode={secretMode} onChange={handleSecretModeChange} />
       <h1>Reading List</h1>
       <div className="card">
         <button type="button" onClick={handleAdd}>
