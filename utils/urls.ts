@@ -29,3 +29,7 @@ export function normaliseUrl(rawUrl: string) {
 
     return url.toString()
 }
+
+export function getHostname(url: string) {
+    return new URL(url).hostname.replace(/^www\./, '')
+}
