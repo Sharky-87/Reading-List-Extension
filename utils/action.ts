@@ -5,6 +5,7 @@ export type Action =
     | {type: "open"} 
     | {type: "incognito"}
     | {type: "block"; patterns:string[]}
+    | {type: "clearCookie"; name: string[]}
 
 export type ActionResult = { error: string | null }
 
@@ -37,6 +38,17 @@ const blockRequests = async (patterns:string[], initiatorDomains: string[]): Pro
     return { error: null }
 }
 
+const clearCookie = async (names: string[], article: Article): Promise<ActionResult> => {
+    try {
+        await Promise.all(
+            names.map((name) => browser.cookies.remove({ url: article.url, name }))
+        )
+        return { error: null }
+    } catch {
+        return { error: "Couldn't clear coookie."}
+    }
+}
+
 const executeAction = async (
     action: Action,
     article: Article,
@@ -49,6 +61,8 @@ const executeAction = async (
             return incognitoTab(article)
         case "block":
             return blockRequests(action.patterns, hostnames)
+        case "clearCookie":
+            return clearCookie(action.name, article)
     }
 }
 

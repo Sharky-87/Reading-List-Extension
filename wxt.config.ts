@@ -5,5 +5,6 @@ export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   manifest: {
     permissions: ['storage', 'activeTab', 'declarativeNetRequest'],
+    host_permissions: ['*://*.scientificamerican.com/*']
   },
 });

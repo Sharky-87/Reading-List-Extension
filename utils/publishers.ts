@@ -18,6 +18,16 @@ const newScientist: Publisher = {
     ]
 }
 
+const scientificAmerican: Publisher = {
+    id: 'scientific-american',
+    name: 'Scientific American',
+    hostnames: ['scientificamerican.com'],
+    defaultActions: [
+        {type: 'clearCookie', name: ['article_meter']},
+        {type: 'open'}
+    ]
+}
+
 export const fallbackPublisher: Publisher = {
     id: 'fallback',
     name: 'Unknown',
