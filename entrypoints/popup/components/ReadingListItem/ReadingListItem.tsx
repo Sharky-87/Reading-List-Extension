@@ -5,6 +5,7 @@ import type React from "react";
 import './ReadingListItem.css';
 import { runActions, type Action} from "@/utils/action";
 import { getPublisher } from "@/utils/publishers";
+import type { getCertificateCompressionAlgorithms } from "tls";
 
 export function ReadingListItem({article, secretMode}: {article:Article, secretMode:boolean}) {
     const [failed, setFailed] = useState(false)
@@ -13,14 +14,25 @@ export function ReadingListItem({article, secretMode}: {article:Article, secretM
     const publisher = getPublisher(article.url)
 
     const handleClick = async(e: React.MouseEvent<HTMLAnchorElement>) => {
+        e.preventDefault()
+        const wasBacklog = article.status === 'backlog'
+        if (wasBacklog) await setStatus(article.id, 'in-progress')
+        
         const actions: Action[] = secretMode ? publisher.defaultActions : [{type: 'open'}]
         const result = await runActions(actions, article, publisher.hostnames, e)
         setError(result.error)
+
+        if (result.error && wasBacklog) await setStatus(article.id, 'backlog')
     }
 
     const removeArticleFromList = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation()
         removeArticle(article.id)
+    }
+
+    const completeArticle = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.stopPropagation()
+        setStatus(article.id, 'completed')
     }
 
     return (
@@ -33,6 +45,16 @@ export function ReadingListItem({article, secretMode}: {article:Article, secretM
                 }
                     <p className="reading-list-item-title">{article.title}</p>
                 </a>
+                {article.status === 'in-progress' && (
+                    <button
+                    type="button"
+                    className="reading-list-item-check"
+                    onClick={completeArticle}
+                    aria-label={`mark ${article.title} as completed`}
+                    >
+                        ✓
+                    </button>
+                )}
                 <button type="button" className="reading-list-item-remove" onClick={removeArticleFromList} aria-label={`remove ${article.title}`}>✕</button>
             </div>
             {error && (

@@ -36,7 +36,8 @@ function App() {
       url: cleanUrl,
       title: tabInfo.title ?? url,
       favIconUrl: tabInfo?.favIconUrl ?? '',
-      addedAt: Date.now()
+      addedAt: Date.now(),
+      status: 'backlog'
     });
 
     setMessage(result.error ?? 'Added to reading list.');

@@ -16,15 +16,15 @@
 
 .reading-list-article {
     padding: 0.75rem 1rem;
-    border: 1px solid rgba(128, 128, 128, 0.3);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background-color: rgba(128, 128, 128, 0.08);
+    background-color: var(--surface);
     transition: border-color 0.25s, background-color 0.25s;
 }
 
 .reading-list-article:hover {
-    border-color: #646cff;
-    background-color: rgba(100, 108, 255, 0.08);
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
 }
 
 .reading-list-article p {
@@ -42,5 +42,5 @@
 .reading-list-article p:not(:first-child) {
     margin-top: 0.25rem;
     font-size: 0.85em;
-    color: #888;
+    color: var(--muted);
 }
